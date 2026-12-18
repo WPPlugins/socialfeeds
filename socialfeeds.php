@@ -3,7 +3,7 @@
 Plugin Name: SocialFeeds
 Plugin URI: https://socialfeeds.org
 Description: YouTube feeds for WordPress with simple Setup and Settings options.
-Version: 1.0.9
+Version: 1.1.0
 Author: Softaculous Team
 Author URI: https://softaculous.com/
 Text Domain: socialfeeds
@@ -20,7 +20,7 @@ if(!function_exists('add_action')){
 }
 
 //SOCIALFEEDS
-define('SOCIALFEEDS_VERSION', '1.0.9');
+define('SOCIALFEEDS_VERSION', '1.1.0');
 define('SOCIALFEEDS_FILE', __FILE__);
 define('SOCIALFEEDS_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('SOCIALFEEDS_PLUGIN_URL', plugin_dir_url(__FILE__));
@@ -53,6 +53,16 @@ function socialfeeds_load_plugin(){
 
 	if(empty($socialfeeds)){
 		$socialfeeds = new stdClass();
+	}
+
+	// There was an issue were for some users update was stuck, and free was able to get updated through auto updater option
+	// removing these filters fixes that issue, and our Pro update blocker was improved in 1.0.8
+	// This check can be removed 1 year from 08.10.2026
+	if(defined('SOCIALFEEDS_PRO_VERSION') && version_compare(SOCIALFEEDS_PRO_VERSION, '1.0.7', '=')){
+		foreach(['site_transient_update_plugins', 'pre_site_transient_update_plugins'] as $hook){
+			remove_filter($hook, 'socialfeeds_pro_disable_manual_update_for_plugin'); // Older Pro used the default priority
+			remove_filter($hook, 'socialfeeds_pro_disable_manual_update_for_plugin', 99);
+		}
 	}
 
 	//load all the options

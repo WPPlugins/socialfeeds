@@ -33,6 +33,20 @@ jQuery(document).ready(function ($) {
 		return escape_attr(safe_url(url));
 	}
 
+	// navigator.clipboard only exists on HTTPS/localhost, fallback for HTTP sites.
+	function copy_text(text) {
+		if (navigator.clipboard && window.isSecureContext) {
+			return navigator.clipboard.writeText(text);
+		}
+
+		let $temp = $('<textarea>').val(text).css({position: 'fixed', left: '-9999px'}).appendTo('body');
+		$temp[0].select();
+		let ok = document.execCommand('copy');
+		$temp.remove();
+
+		return ok ? Promise.resolve() : Promise.reject('Copy failed');
+	}
+
 	$('#socialfeeds-youtube-videos-per-page').on('input', function () {
 		let value = parseInt($(this).val(), 10);
 
@@ -311,7 +325,7 @@ jQuery(document).ready(function ($) {
 			btn = $(this),
 			original_html = btn.html();
 
-			navigator.clipboard.writeText(shortcode).then(function () {
+			copy_text(shortcode).then(function () {
 				btn.find('span.dashicons').removeClass('dashicons-admin-page').addClass('dashicons-yes');
 				let text_node = btn.contents().filter(function () { return this.nodeType === 3; }).last();
 				let original_text = text_node.text();
@@ -331,7 +345,7 @@ jQuery(document).ready(function ($) {
 			let shortcode = $(this).attr('data-shortcode') || $(this).data('shortcode'),
 			btn = $(this),
 			original_html = btn.html();
-			navigator.clipboard.writeText(shortcode).then(function () {
+			copy_text(shortcode).then(function () {
 				btn.find('span.dashicons').removeClass('dashicons-admin-page').addClass('dashicons-yes');
 				let text_node = btn.contents().filter(function () { return this.nodeType === 3; }).last(),
 				original_text = text_node.text();
@@ -1495,7 +1509,7 @@ jQuery(document).ready(function ($) {
 		// Embed Modal Copy
 		$('#socialfeeds-embed-copy').on('click', function () {
 			let text = $('#socialfeeds-embed-shortcode').val();
-			navigator.clipboard.writeText(text).then(() => {
+			copy_text(text).then(() => {
 				$(this).text('Copied!');
 				setTimeout(() => $(this).text('Copy'), 1500);
 			});

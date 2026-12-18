@@ -2,9 +2,9 @@
 Contributors: softaculous
 Tags: social feeds, instagram feed, youtube feed, social media, youtube videos
 Requires at least: 5.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.2
-Stable tag: 1.0.9
+Stable tag: 1.1.0
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -118,6 +118,16 @@ Install SocialFeeds today to display your Instagram photos and YouTube videos on
 
 
 == Changelog ==
+
+= 1.1.0 =
+
+* [Pro-Improvement] Updated Google Reviews to fetch and display reviews in their original language instead of English only.
+* [Pro-Improvement] Updated the Instagram Unified Login integration.
+* [Pro-Bug-Fix] Fixed the Google Reviews legacy API update issue.
+* [Pro-Bug-Fix] Fixed an issue where the Load More button for Instagram feeds was not working properly.
+* [Pro-Bug-Fix] Fixed Facebook event date issues.
+* [Pro-Bug-Fix] here was issue in updater if Object Cache was enabled on the site, that has been fixed.
+* [Task] Tested with WordPress 7.2
 
 = 1.0.9 =
 
